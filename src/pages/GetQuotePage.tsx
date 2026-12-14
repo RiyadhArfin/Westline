@@ -1,13 +1,9 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Sparkles, CheckCircle2, Send, ShieldCheck, Calendar, Camera } from 'lucide-react';
 import { companyInfo } from '../data/westlineContent';
 
 export default function GetQuotePage() {
-  const [searchParams] = useSearchParams();
-  const initialCategory = searchParams.get('category') || 'lawn';
-
-  const [category, setCategory] = useState(initialCategory);
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -15,7 +11,7 @@ export default function GetQuotePage() {
     phone: '',
     address: '',
     propertyType: 'Single-Family Home',
-    timing: 'Within 1–2 Weeks',
+    serviceFocus: 'Precision Mowing & Edging',
     details: '',
     smsConsent: true,
   });
@@ -29,23 +25,15 @@ export default function GetQuotePage() {
     }
   };
 
-  const categoryLabel =
-    category === 'irrigation'
-      ? 'Desert-Smart & Irrigation'
-      : category === 'cleanup'
-      ? 'Full Yard Cleanup & Make-Ready'
-      : 'Lawn & Grounds Care';
-
-  const mailSubject = encodeURIComponent(`Landscaping Quote Request — ${formData.name || 'Website Visitor'}`);
+  const mailSubject = encodeURIComponent(`Lawn & Grounds Care Quote Request — ${formData.name || 'Website Visitor'}`);
   const mailBody = encodeURIComponent(
 `Company: ${companyInfo.name}
 Name: ${formData.name}
 Email: ${formData.email}
 Phone: ${formData.phone}
-Service Category: ${categoryLabel}
+Service Needed: ${formData.serviceFocus}
 Property Address: ${formData.address}
 Property Type: ${formData.propertyType}
-Desired Timeline: ${formData.timing}
 
 Project Details:
 ${formData.details}
@@ -73,7 +61,7 @@ SMS Consent: ${formData.smsConsent ? 'Yes' : 'No'}`
             Request a Free Landscaping Estimate
           </h1>
           <p style={{ fontSize: '1.075rem', color: '#57534E', maxWidth: '660px', margin: '0 auto' }}>
-            Tell us about your lawn care, xeriscape, irrigation, or property cleanup project in Lancaster and the Antelope Valley.
+            Tell us about your lawn mowing, trimming, weed control, or grounds care needs in Lancaster and the Antelope Valley.
           </p>
         </div>
 
@@ -107,30 +95,31 @@ SMS Consent: ${formData.smsConsent ? 'Yes' : 'No'}`
 
               <div style={{ marginBottom: '18px' }}>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#44403C', marginBottom: '8px' }}>
-                  Service Category
+                  Lawn &amp; Grounds Care Service
                 </label>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {[
-                    { id: 'lawn', label: 'Lawn & Grounds Care' },
-                    { id: 'irrigation', label: 'Desert-Smart & Irrigation' },
-                    { id: 'cleanup', label: 'Cleanups & Make-Ready' },
+                    'Precision Mowing & Edging',
+                    'Hedge, Shrub & Tree Trimming',
+                    'Weed Control & Fertilization',
+                    'Sod Installation & Mulching',
                   ].map((item) => (
                     <button
-                      key={item.id}
+                      key={item}
                       type="button"
-                      onClick={() => setCategory(item.id)}
+                      onClick={() => setFormData((prev) => ({ ...prev, serviceFocus: item }))}
                       style={{
                         padding: '8px 14px',
                         borderRadius: '9999px',
-                        border: category === item.id ? '1.5px solid #15803D' : '1px solid #D6D3D1',
-                        background: category === item.id ? '#F0FDF4' : '#FFFFFF',
-                        color: category === item.id ? '#15803D' : '#44403C',
+                        border: formData.serviceFocus === item ? '1.5px solid #15803D' : '1px solid #D6D3D1',
+                        background: formData.serviceFocus === item ? '#F0FDF4' : '#FFFFFF',
+                        color: formData.serviceFocus === item ? '#15803D' : '#44403C',
                         fontWeight: 700,
                         fontSize: '0.825rem',
                         cursor: 'pointer',
                       }}
                     >
-                      {item.label}
+                      {item}
                     </button>
                   ))}
                 </div>
@@ -170,7 +159,7 @@ SMS Consent: ${formData.smsConsent ? 'Yes' : 'No'}`
 
               <div style={{ marginBottom: '16px' }}>
                 <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 600, marginBottom: '5px' }}>Project Notes *</label>
-                <textarea name="details" rows={4} required value={formData.details} onChange={handleChange} placeholder="Describe lawn size, shrub trimming, irrigation repairs, or cleanup needs..." style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid #D6D3D1', fontSize: '0.925rem', resize: 'vertical' }} />
+                <textarea name="details" rows={4} required value={formData.details} onChange={handleChange} placeholder="Describe lawn size, mowing schedule, shrub trimming, or sod/mulch needs..." style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid #D6D3D1', fontSize: '0.925rem', resize: 'vertical' }} />
               </div>
 
               <div style={{ background: '#FAFAF9', border: '1px solid #E7E5E4', borderRadius: '10px', padding: '12px', marginBottom: '18px' }}>
@@ -203,7 +192,7 @@ SMS Consent: ${formData.smsConsent ? 'Yes' : 'No'}`
                   <div style={{ display: 'flex', gap: '12px' }}>
                     <Camera size={20} color="#15803D" style={{ flexShrink: 0 }} />
                     <div style={{ fontSize: '0.875rem', color: '#44403C' }}>
-                      <strong>Photo Documentation:</strong> Before &amp; after photos on every cleanup or make-ready.
+                      <strong>Photo Documentation:</strong> Before &amp; after photos on every service visit.
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: '12px' }}>

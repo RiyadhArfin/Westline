@@ -5,8 +5,6 @@ import path from 'node:path';
 import {
   companyInfo,
   lawnCareServices,
-  desertIrrigationServices,
-  cleanupMakeReadyServices,
   serviceAreas,
 } from '../src/data/westlineContent.ts';
 
@@ -19,10 +17,8 @@ test('companyInfo matches Westline Property Management LLC details', () => {
   assert.ok(companyInfo.hours.includes('5:00 PM'));
 });
 
-test('landscaping service pillars and areas are populated', () => {
+test('landscaping service pillar and areas are populated', () => {
   assert.equal(lawnCareServices.length, 4);
-  assert.equal(desertIrrigationServices.length, 4);
-  assert.equal(cleanupMakeReadyServices.length, 10);
   assert.equal(serviceAreas.length, 4);
 });
 

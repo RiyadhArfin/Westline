@@ -33,7 +33,7 @@ export default function ContactPage() {
             Get in Touch With Our Team
           </h1>
           <p style={{ fontSize: '1.075rem', color: '#57534E', maxWidth: '640px', margin: '0 auto' }}>
-            Reach out for residential lawn care, commercial grounds maintenance, irrigation repairs, or property cleanups across the Antelope Valley.
+            Reach out for residential lawn care, shrub trimming, weed control, or commercial grounds maintenance across the Antelope Valley.
           </p>
         </div>
       </section>

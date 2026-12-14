@@ -71,7 +71,7 @@ export default function Footer() {
                 <span>Licensed &amp; Insured California Grounds Care</span>
               </div>
               <p style={{ fontSize: '0.85rem', color: '#A8A29E', lineHeight: 1.55, margin: '0 0 14px' }}>
-                Dedicated crews delivering dependable lawn maintenance, desert-smart xeriscaping, and documented property cleanups.
+                Dedicated crews delivering dependable lawn maintenance, shrub trimming, and documented grounds care.
               </p>
               <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '10px', padding: '12px 14px', fontSize: '0.825rem', color: '#E7E5E4' }}>
                 Questions or estimate requests? Email us anytime at{' '}

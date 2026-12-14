@@ -16,10 +16,10 @@ export default function AboutPage() {
                 <Sprout size={14} /> ABOUT WESTLINE PROPERTY MANAGEMENT LLC
               </div>
               <h1 style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.1rem)', fontWeight: 800, color: '#1C1917', lineHeight: 1.15, marginBottom: '18px' }}>
-                Clean Curb Appeal. Desert-Smart Care. Local to Lancaster.
+                Clean Curb Appeal. Reliable Grounds Care. Local to Lancaster.
               </h1>
               <p style={{ fontSize: '1.1rem', color: '#57534E', lineHeight: 1.65, marginBottom: '24px' }}>
-                Based at {companyInfo.address}, we help homeowners, landlords, and commercial property managers across the Antelope Valley maintain thriving lawns, efficient irrigation, and code-compliant outdoor spaces.
+                Based at {companyInfo.address}, we help homeowners, landlords, and commercial property managers across the Antelope Valley maintain thriving lawns, trimmed hedges, and spotless grounds.
               </p>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '28px' }}>
@@ -69,7 +69,7 @@ export default function AboutPage() {
               },
               {
                 title: 'Photo-Documented Visits',
-                desc: 'Every cleanup, trim, or make-ready visit includes crisp before-and-after photos sent straight to your inbox.',
+                desc: 'Every mowing, edging, or trimming visit includes crisp before-and-after photos sent straight to your inbox.',
               },
               {
                 title: 'Clear, Itemized Estimates',

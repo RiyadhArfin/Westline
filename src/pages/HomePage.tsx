@@ -45,7 +45,7 @@ export default function HomePage() {
               </h1>
 
               <p style={{ fontSize: '1.125rem', color: '#57534E', lineHeight: 1.65, marginBottom: '30px' }}>
-                From weekly lawn mowing and shrub pruning to desert-smart xeriscaping, irrigation repairs, and full yard cleanups. Westline delivers dependable workmanship, competitive pricing, and clean curb appeal across Lancaster and the Antelope Valley.
+                Weekly lawn mowing, crisp edging, hedge &amp; shrub trimming, weed control, and seasonal turf care. Westline delivers dependable workmanship, competitive pricing, and clean curb appeal across Lancaster and the Antelope Valley.
               </p>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center', marginBottom: '34px' }}>
@@ -135,7 +135,7 @@ export default function HomePage() {
               Outdoor Care Built for High Desert Homes
             </h2>
             <p style={{ fontSize: '1.075rem', color: '#57534E', lineHeight: 1.6, margin: 0 }}>
-              Whether you need recurring lawn maintenance, drought-smart xeriscaping, or an overgrown lot cleared for compliance, our crews have you covered.
+              Consistent lawn maintenance, precision edging, shrub pruning, and seasonal turf care tailored for residential and commercial properties.
             </p>
           </div>
 
@@ -250,7 +250,7 @@ export default function HomePage() {
               <div>
                 <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1C1917', marginBottom: '8px' }}>Detailed Estimates, Always</h4>
                 <p style={{ fontSize: '0.9rem', color: '#57534E', lineHeight: 1.6, margin: 0 }}>
-                  You receive straightforward, itemized estimates before work begins. If hidden irrigation issues arise, we communicate clearly and get approval first.
+                  You receive straightforward, itemized estimates before work begins. If additional grounds work is needed, we communicate clearly and get approval first.
                 </p>
               </div>
             </div>
