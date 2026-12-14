@@ -1,0 +1,120 @@
+:root {
+  --brand-green: #15803d;
+  --brand-green-dark: #166534;
+  --brand-green-light: #dcfce7;
+  --brand-green-tint: #f0fdf4;
+  --brand-charcoal: #1c1917;
+  --brand-forest-dark: #111c16;
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --border-stone: #e7e5e4;
+  --bg-white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #1c1917;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  margin-top: 0;
+}
+
+.bg-pure-white {
+  background-color: #ffffff;
+}
+
+.botanical-card {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(28, 25, 23, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.botanical-card:hover {
+  box-shadow: 0 12px 28px rgba(21, 128, 61, 0.08);
+}
+
+.badge-sage {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: 5px 14px;
+  border-radius: 9999px;
+}
+
+.badge-stone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f5f5f4;
+  border: 1px solid #e7e5e4;
+  color: #44403c;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: 5px 14px;
+  border-radius: 9999px;
+}
+
+.btn-forest {
+  background-color: #15803d;
+  color: #ffffff !important;
+  font-weight: 700;
+  border: none;
+  border-radius: 9999px;
+  padding: 12px 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.22);
+  transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.btn-forest:hover {
+  background-color: #166534;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(21, 128, 61, 0.28);
+}
+
+.btn-outline-charcoal {
+  background-color: #ffffff;
+  color: #1c1917 !important;
+  font-weight: 700;
+  border: 1.5px solid #d6d3d1;
+  border-radius: 9999px;
+  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-outline-charcoal:hover {
+  border-color: #15803d;
+  background-color: #f0fdf4;
+  color: #15803d !important;
+}
