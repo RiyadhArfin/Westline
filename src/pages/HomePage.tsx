@@ -1,9 +1,7 @@
-import { useState, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sprout,
-  Droplets,
-  Trees,
   ArrowRight,
   CheckCircle2,
   MapPin,
@@ -17,28 +15,15 @@ import {
 import {
   companyInfo,
   lawnCareServices,
-  desertIrrigationServices,
-  cleanupMakeReadyServices,
   serviceAreas,
 } from '../data/westlineContent';
 import landscapeHero from '../assets/images/landscape-hero.jpg';
 
 export default function HomePage() {
-  const [activeTab, setActiveTab] = useState<number>(0);
   const pillarsRef = useRef<HTMLDivElement>(null);
 
   const scrollToPillars = () => {
     pillarsRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const handleSelectTab = (idx: number) => {
-    setActiveTab(idx);
-    if (window.innerWidth < 960) {
-      const el = document.getElementById(`wl-pillar-${idx}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
   };
 
   return (
@@ -154,82 +139,14 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Interactive Tab Switcher */}
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '40px' }}>
-            <div style={{ background: '#F5F5F4', border: '1px solid #E7E5E4', padding: '6px', borderRadius: '9999px', display: 'inline-flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <button
-                type="button"
-                onClick={() => handleSelectTab(0)}
-                style={{
-                  padding: '10px 20px',
-                  borderRadius: '9999px',
-                  border: 'none',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  background: activeTab === 0 ? '#15803D' : 'transparent',
-                  color: activeTab === 0 ? '#FFFFFF' : '#44403C',
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <Sprout size={16} /> Lawn &amp; Grounds Care
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSelectTab(1)}
-                style={{
-                  padding: '10px 20px',
-                  borderRadius: '9999px',
-                  border: 'none',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  background: activeTab === 1 ? '#15803D' : 'transparent',
-                  color: activeTab === 1 ? '#FFFFFF' : '#44403C',
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <Droplets size={16} /> Desert-Smart &amp; Irrigation
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSelectTab(2)}
-                style={{
-                  padding: '10px 20px',
-                  borderRadius: '9999px',
-                  border: 'none',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  background: activeTab === 2 ? '#15803D' : 'transparent',
-                  color: activeTab === 2 ? '#FFFFFF' : '#44403C',
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <Trees size={16} /> Cleanups &amp; Make-Ready
-              </button>
-            </div>
-          </div>
-
-          {/* 3 Pillar Cards */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '28px' }}>
-            
-            {/* PILLAR 1 */}
+          {/* Single Featured Service Card: Lawn & Grounds Care */}
+          <div style={{ maxWidth: '760px', margin: '0 auto' }}>
             <div
               id="wl-pillar-0"
               className="botanical-card"
               style={{
-                padding: '32px 28px',
-                border: activeTab === 0 ? '2px solid #15803D' : '1px solid #E7E5E4',
+                padding: '36px 32px',
+                border: '2px solid #15803D',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -237,127 +154,35 @@ export default function HomePage() {
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                  <span className="badge-sage" style={{ fontSize: '0.75rem', padding: '4px 10px' }}>
+                  <span className="badge-sage" style={{ fontSize: '0.78rem', padding: '5px 12px' }}>
                     01 · Weekly &amp; Seasonal
                   </span>
-                  <Sprout size={24} color="#15803D" />
+                  <Sprout size={26} color="#15803D" />
                 </div>
 
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1C1917', marginBottom: '8px' }}>
+                <h3 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1C1917', marginBottom: '8px' }}>
                   Lawn &amp; Grounds Care
                 </h3>
-                <p style={{ fontSize: '0.925rem', color: '#57534E', lineHeight: 1.55, marginBottom: '20px' }}>
+                <p style={{ fontSize: '0.975rem', color: '#57534E', lineHeight: 1.6, marginBottom: '22px' }}>
                   Consistent mowing, crisp edging, hedge trimming, and seasonal turf care to keep every yard healthy and spotless.
                 </p>
 
-                <div style={{ borderTop: '1px solid #F5F5F4', paddingTop: '16px', marginBottom: '24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <div style={{ borderTop: '1px solid #F5F5F4', paddingTop: '18px', marginBottom: '26px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
                   {lawnCareServices.map((s) => (
-                    <div key={s.id} style={{ background: '#FAFAF9', border: '1px solid #E7E5E4', borderRadius: '10px', padding: '10px 12px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '0.875rem', color: '#1C1917', marginBottom: '2px' }}>
-                        <CheckCircle2 size={14} color="#15803D" /> {s.title}
+                    <div key={s.id} style={{ background: '#FAFAF9', border: '1px solid #E7E5E4', borderRadius: '12px', padding: '12px 14px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '0.9rem', color: '#1C1917', marginBottom: '3px' }}>
+                        <CheckCircle2 size={15} color="#15803D" /> {s.title}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: '#57534E' }}>{s.tagline}</div>
+                      <div style={{ fontSize: '0.8125rem', color: '#57534E' }}>{s.tagline}</div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <Link to="/get-quote?category=lawn" className="btn-forest" style={{ width: '100%', padding: '12px', fontSize: '0.9rem' }}>
+              <Link to="/get-quote?category=lawn" className="btn-forest" style={{ width: '100%', padding: '14px', fontSize: '0.95rem' }}>
                 Get Lawn Care Quote <ArrowRight size={16} />
               </Link>
             </div>
-
-            {/* PILLAR 2 */}
-            <div
-              id="wl-pillar-1"
-              className="botanical-card"
-              style={{
-                padding: '32px 28px',
-                border: activeTab === 1 ? '2px solid #15803D' : '1px solid #E7E5E4',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                  <span className="badge-stone" style={{ fontSize: '0.75rem', padding: '4px 10px' }}>
-                    02 · Water-Smart Solutions
-                  </span>
-                  <Droplets size={24} color="#15803D" />
-                </div>
-
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1C1917', marginBottom: '8px' }}>
-                  Desert-Smart &amp; Irrigation
-                </h3>
-                <p style={{ fontSize: '0.925rem', color: '#57534E', lineHeight: 1.55, marginBottom: '20px' }}>
-                  Drip irrigation repairs, drought-tolerant California native plantings, and clean decorative rock conversions.
-                </p>
-
-                <div style={{ borderTop: '1px solid #F5F5F4', paddingTop: '16px', marginBottom: '24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  {desertIrrigationServices.map((s) => (
-                    <div key={s.id} style={{ background: '#FAFAF9', border: '1px solid #E7E5E4', borderRadius: '10px', padding: '10px 12px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '0.875rem', color: '#1C1917', marginBottom: '2px' }}>
-                        <CheckCircle2 size={14} color="#15803D" /> {s.title}
-                      </div>
-                      <div style={{ fontSize: '0.78rem', color: '#57534E' }}>{s.tagline}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <Link to="/get-quote?category=irrigation" className="btn-outline-charcoal" style={{ width: '100%', padding: '12px', fontSize: '0.9rem' }}>
-                Get Xeriscape Quote <ArrowRight size={16} />
-              </Link>
-            </div>
-
-            {/* PILLAR 3 */}
-            <div
-              id="wl-pillar-2"
-              className="botanical-card"
-              style={{
-                padding: '32px 28px',
-                border: activeTab === 2 ? '2px solid #15803D' : '1px solid #E7E5E4',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                  <span className="badge-sage" style={{ fontSize: '0.75rem', padding: '4px 10px' }}>
-                    03 · Full Property Refresh
-                  </span>
-                  <Trees size={24} color="#15803D" />
-                </div>
-
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1C1917', marginBottom: '8px' }}>
-                  CLEANUPS &amp; MAKE-READY
-                </h3>
-                <p style={{ fontSize: '0.925rem', color: '#57534E', lineHeight: 1.55, marginBottom: '18px' }}>
-                  Complete exterior cleanups to take overgrown yards and vacant lots from neglected to clean, compliant, and curb-appeal ready.
-                </p>
-
-                <div style={{ borderTop: '1px solid #F5F5F4', paddingTop: '16px', marginBottom: '20px' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#78716C', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '10px' }}>
-                    CORE CLEANUP SERVICES:
-                  </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '7px' }}>
-                    {cleanupMakeReadyServices.map((item, idx) => (
-                      <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.8125rem', color: '#44403C' }}>
-                        <CheckCircle2 size={14} color="#15803D" style={{ marginTop: '2px', flexShrink: 0 }} />
-                        <span style={{ fontWeight: 500 }}>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <Link to="/get-quote?category=cleanup" className="btn-outline-charcoal" style={{ width: '100%', padding: '12px', fontSize: '0.9rem' }}>
-                Schedule Yard Cleanup <ArrowRight size={16} />
-              </Link>
-            </div>
-
           </div>
         </div>
       </section>
